@@ -2,7 +2,13 @@ from fastapi import FastAPI
 from database import engine
 from sqlalchemy import text
 
+# importar router
+from routers import simulador_router
+
 app = FastAPI()
+
+# incluir rotas do simulador
+app.include_router(simulador_router.router)
 
 @app.get("/health")
 def health():
