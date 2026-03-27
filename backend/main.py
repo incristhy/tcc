@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware 
 from database import engine
 from sqlalchemy import text
 
@@ -7,7 +8,16 @@ from routers import simulador_router
 
 app = FastAPI()
 
-# incluir rotas do simulador
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # libera acesso do React
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+#  rotas do simulador
 app.include_router(simulador_router.router)
 
 @app.get("/health")

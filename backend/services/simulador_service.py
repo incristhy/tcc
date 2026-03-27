@@ -48,8 +48,8 @@ def apostar(db, dados):
     # =========================
     # 1️⃣ Receber dados da requisição
     # =========================
-    valor_aposta = dados.get("valor")
-    simulacao_id = dados.get("simulacao_id")
+    valor_aposta = dados.valor
+    simulacao_id = dados.simulacao_id
 
     # Validação básica
     if valor_aposta is None or simulacao_id is None:
@@ -130,5 +130,9 @@ def apostar(db, dados):
     return {
         "resultado": resultado["resultado"],
         "valor": resultado["valor"],
-        "saldo_atual": saldo_apos
+        "saldo_atual": saldo_apos,
+        "total_apostado": simulacao.total_apostado,
+        "total_perdido": simulacao.total_perdido,
+        "total_ganho": simulacao.total_ganho,
+        "total_rodadas": simulacao.total_rodadas
     }

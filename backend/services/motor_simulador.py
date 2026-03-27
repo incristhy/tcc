@@ -30,3 +30,7 @@ def executar_rodada(valor_aposta):
         "resultado": resultado,
         "valor": ganho
     }
+
+#Mesmo quando o jogador ganha, o valor recebido é proporcionalmente menor em relação às perdas
+#  possíveis, o que gera uma expectativa negativa ao longo do tempo, simulando o comportamento 
+# real de jogos de azar.
