@@ -1,0 +1,287 @@
+/* Container de Alerta (Amarelo) */
+.alert-container {
+  background-color: #fffaf0;
+  border: 1px solid #feebc8;
+  border-radius: 12px;
+  padding: 25px;
+  margin: 30px 0;
+}
+
+.alert-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #c05621;
+  font-weight: bold;
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.alert-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Duas colunas no desktop */
+  gap: 15px;
+}
+
+.alert-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  color: #744210;
+}
+
+/* Container do ícone circular */
+.icon-circle {
+  width: 24px; /* Largura fixa para ser um círculo perfeito */
+  height: 24px; /* Altura fixa igual à largura */
+  background-color: #ed8936; /* Cor laranja do seu modelo */
+  color: white; /* Cor do ponto de exclamação */
+  border-radius: 50%; /* Faz ficar redondo */
+  display: flex; /* Essencial para centralizar o texto */
+  align-items: center; /* Centraliza verticalmente */
+  justify-content: center; /* Centraliza horizontalmente */
+  font-weight: bold; /* Deixa o ! mais visível */
+  font-size: 14px; /* Tamanho do ! */
+  flex-shrink: 0; /* Impede que o círculo achate no mobile */
+  margin-top: 2px; /* Ajuste sutil para alinhar com a primeira linha de texto */
+}
+
+/* Ajuste sutil no alert-item para alinhar melhor o texto */
+.alert-item {
+  display: flex;
+  align-items: flex-start; /* Alinha o ícone no topo do texto */
+  gap: 12px; /* Espaço entre o círculo e o texto */
+}
+
+.alert-item p {
+  margin: 0; /* Remove margens padrão do parágrafo */
+  line-height: 1.4; /* Melhora a leitura se o texto quebrar linha */
+}
+
+/* Ciclo de Chasing (Lista Numerada) */
+/* Container Principal do Ciclo */
+.chasing-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 30px;
+  margin: 40px 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.chasing-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.chasing-icon {
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+/* Estilo Base dos Passos */
+.ciclo-step {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  border: 1px solid transparent;
+  transition: transform 0.2s;
+}
+/* Estilo Base do Número Circular */
+.step-number {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%; /* Faz ficar redondo */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0; /* Impede que o círculo achate no mobile */
+}
+
+/* Degradê de Perigo nos Círculos e Fundos */
+
+/* Passo 1 - Cinza Claro */
+.step-1 { background-color: #f8fafc; border-color: #e2e8f0; }
+.step-1 .step-number { background-color: #cbd5e0; color: #4a5568; }
+
+/* Passo 2 - Cinza Azulado */
+.step-2 { background-color: #f1f5f9; border-color: #e2e8f0; }
+.step-2 .step-number { background-color: #94a3b8; color: #ffffff; }
+
+/* Passo 3 - Rosa/Vermelho Vibrante */
+.step-3 { background-color: #ffffff; border-color: #fed7d7; }
+.step-3 .step-number { background-color: #ff1744; color: #ffffff; }
+
+/* Passo 4 - Vermelho Alerta com fundo suave */
+.step-4 { 
+  background-color: #fff5f5; 
+  border: 1px solid #feb2b2; 
+}
+.step-4 .step-number { background-color: #e53e3e; color: #ffffff; }
+
+/* Ajuste fino nos textos para bater com o modelo */
+.step-content strong {
+  display: block;
+  font-size: 15px;
+  color: #334155; /* Um cinza azulado mais escuro e moderno */
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.step-content p {
+  margin: 0;
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+
+/* CONTAINER DE REFLEXÃO */
+.reflexao-box {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 40px;
+  margin: 50px 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+}
+
+.reflexao-title {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 0;
+  margin-bottom: 25px;
+}
+
+.reflexao-title h3 {
+  margin: 0;
+  font-size: 22px;
+  color: #1a202c;
+}
+
+/* Sub-seções dentro do bloco único */
+.reflexao-subsection {
+  margin-bottom: 35px;
+}
+
+.reflexao-subsection h4 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 17px;
+  color: #4a5568;
+}
+
+/* -- Itens do Quiz -- */
+.quiz-pergunta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f8fafc;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #e2e8f0;
+  font-size: 14px;
+}
+
+/* -- Mitos vs Verdades  -- */
+.mv-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.mv-card {
+  padding: 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.mv-card.mito {
+  background-color: #fff5f5;
+  border: 1px solid #feb2b2;
+  color: #c53030;
+}
+
+.mv-card.verdade {
+  background-color: #f0fff4;
+  border: 1px solid #c6f6d5;
+  color: #276749;
+}
+
+.mv-label {
+  font-weight: 800;
+  font-size: 11px;
+  display: block;
+  margin-bottom: 3px;
+}
+
+/* -- Biblioteca de Apoio  -- */
+.biblioteca-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #3182ce;
+  text-decoration: none;
+  margin-bottom: 8px;
+}
+
+.biblioteca-link::after { content: "↗"; font-size: 15px; }
+
+@media (max-width: 600px) {
+  .mv-row { grid-template-columns: 1fr; }
+  .reflexao-box { padding: 25px; }
+}
+
+
+/* Seção de Ajuda (Verde) */
+.ajuda-container {
+  background-color: #f0fff4;
+  border: 1px solid #c6f6d5;
+  border-radius: 12px;
+  padding: 25px;
+  margin-top: 40px;
+}
+
+.ajuda-item {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border: 1px solid #e2e8f0;
+}
+
+.ajuda-icon {
+  font-size: 24px;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+  .alert-grid { grid-template-columns: 1fr; }
+}

@@ -1,12 +1,12 @@
 import Header from "./Header";
 import Footer from "./Footer";
-import ProgressBar from "../ui/ProgressBar";
+// Remova a linha do ProgressBar que estava aqui
 
 function LayoutContainer({ children }) {
   return (
     <>
       <Header />
-      <ProgressBar />
+      {}
       <main style={{ padding: "20px" }}>
         {children}
       </main>

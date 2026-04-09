@@ -4,62 +4,79 @@ import SlotReel from "./SlotReel";
 const simbolos = ["🍒", "🍋", "💎", "⭐", "🪙", "🐍"];
 
 function SlotMachine({ onResultado }) {
-  const [reels, setReels] = useState(["❓", "❓", "❓"]);
+  const [reels, setReels] = useState(["🐍", "🐍", "🐍"]);
   const [girando, setGirando] = useState(false);
   const [ganhou, setGanhou] = useState(false);
 
+  
+
   const girar = async () => {
+    if (girando) return;
+    
     setGirando(true);
     setGanhou(false);
 
+    // 1. Inicia o efeito visual de embaralhar (Blur)
     let interval = setInterval(() => {
       setReels([
         simbolos[Math.floor(Math.random() * simbolos.length)],
         simbolos[Math.floor(Math.random() * simbolos.length)],
         simbolos[Math.floor(Math.random() * simbolos.length)],
       ]);
-    }, 100);
+    }, 80);
 
-    const data = await onResultado(); // chama API
+    try {
+      const data = await onResultado(); // Chama a lógica da API
 
-    setTimeout(() => {
-      clearInterval(interval);
-
-      let resultadoFinal;
-
-      if (data.resultado === "ganhou") {
-        const simbolo = simbolos[Math.floor(Math.random() * simbolos.length)];
-        resultadoFinal = [simbolo, simbolo, simbolo];
-        setGanhou(true);
-      } else {
-        resultadoFinal = [
-          simbolos[Math.floor(Math.random() * simbolos.length)],
-          simbolos[Math.floor(Math.random() * simbolos.length)],
-          simbolos[Math.floor(Math.random() * simbolos.length)],
-        ];
-      }
-
-      // parada sequencial
-      setTimeout(() => setReels([resultadoFinal[0], "❓", "❓"]), 200);
-      setTimeout(() => setReels([resultadoFinal[0], resultadoFinal[1], "❓"]), 500);
       setTimeout(() => {
-        setReels(resultadoFinal);
-        setGirando(false);
-      }, 800);
+        clearInterval(interval);
 
-    }, 1500);
+        let resultadoFinal;
+        if (data.resultado === "ganhou") {
+          // No Fortune Tiger, os símbolos iguais brilham
+          const simboloVencedor = simbolos[Math.floor(Math.random() * (simbolos.length - 1))];
+          resultadoFinal = [simboloVencedor, simboloVencedor, simboloVencedor];
+        } else {
+          // Garante que não terá 3 iguais se perdeu
+          resultadoFinal = [
+            simbolos[0],
+            simbolos[1],
+            simbolos[2]
+          ].sort(() => Math.random() - 0.5);
+        }
+
+        // 2. Parada Sequencial (O "Suspense")
+        setReels([resultadoFinal[0], "🎰", "🎰"]);
+        
+        setTimeout(() => {
+          setReels([resultadoFinal[0], resultadoFinal[1], "🎰"]);
+          
+          setTimeout(() => {
+            setReels(resultadoFinal);
+            setGirando(false);
+            if (data.resultado === "ganhou") setGanhou(true);
+          }, 600);
+        }, 500);
+
+      }, 1000); // Tempo total de giro
+    } catch (error) {
+      clearInterval(interval);
+      setGirando(false);
+    }
   };
 
   return (
-    <div>
-      <div className="slot">
-        {reels.map((s, i) => (
-          <SlotReel key={i} simbolo={s} girando={girando} ganhou={ganhou} />
-        ))}
+    <div className="slot-machine-wrapper">
+      <div className={`slot-container ${ganhou ? "vitoria-glow" : ""}`}>
+        <div className="slot-reels">
+          {reels.map((s, i) => (
+            <SlotReel key={i} simbolo={s} girando={girando} ganhou={ganhou} />
+          ))}
+        </div>
       </div>
 
-      <button onClick={girar} disabled={girando}>
-        🎰 GIRAR
+      <button className="btn-girar-main" onClick={girar} disabled={girando}>
+        {girando ? "SORTEANDO..." : "JOGAR"}
       </button>
     </div>
   );

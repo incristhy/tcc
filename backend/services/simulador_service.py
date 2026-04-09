@@ -30,80 +30,64 @@ def buscar_simulacao(db, simulacao_id):
 
 
 # =========================
-# Atualizar simulação
-# =========================
-def atualizar_simulacao(db, simulacao):
-
-    db.commit()
-    db.refresh(simulacao)
-
-    return simulacao
-
-
-# =========================
 # Apostar (MOTOR COMPLETO)
 # =========================
 def apostar(db, dados):
 
-    # =========================
-    # 1️⃣ Receber dados da requisição
-    # =========================
     valor_aposta = dados.valor
     simulacao_id = dados.simulacao_id
 
-    # Validação básica
     if valor_aposta is None or simulacao_id is None:
         return {"erro": "Dados incompletos"}
 
-    # =========================
-    # 2️⃣ Buscar simulação no banco
-    # =========================
     simulacao = buscar_simulacao(db, simulacao_id)
 
     if not simulacao:
         return {"erro": "Simulação não encontrada"}
 
     # =========================
-    # 3️⃣ Calcular saldo atual
+    # 🔒 LIMITE DE RODADAS (NOVO)
     # =========================
-    # saldo = saldo inicial + ganhos - perdas
+    MAX_RODADAS = 30
+
+    if simulacao.total_rodadas >= MAX_RODADAS:
+        return {"erro": "Limite de rodadas atingido"}
+
+    # =========================
+    # saldo atual
+    # =========================
     saldo_atual = (
         simulacao.saldo_inicial
         + simulacao.total_ganho
         - simulacao.total_perdido
     )
 
-    # =========================
-    # 4️⃣ Validar saldo
-    # =========================
     if saldo_atual < valor_aposta:
         return {"erro": "Saldo insuficiente"}
 
     # =========================
-    # 5️⃣ Executar motor do simulador
+    # MOTOR
     # =========================
     resultado = executar_rodada(valor_aposta)
 
-    # =========================
-    # 6️⃣ Calcular saldo após a rodada
-    # =========================
     saldo_apos = saldo_atual + resultado["valor"]
 
     # =========================
-    # 7️⃣ Criar registro da rodada
+    # SALVAR RODADA (COM QUASE GANHO)
     # =========================
     nova_rodada = Rodada(
         valor_aposta=valor_aposta,
         resultado=resultado["resultado"],
-        valor_ganho=resultado["valor"],  # positivo (ganho) ou negativo (perda)
+        valor_ganho=resultado["valor"],
         saldo_apos=saldo_apos,
-        simulacao_id=simulacao_id
+        simulacao_id=simulacao_id,
+        quase_ganho=resultado["quase_ganho"]  # 👈 NOVO
     )
 
     db.add(nova_rodada)
 
     # =========================
-    # 8️⃣ Atualizar métricas da simulação
+    # ATUALIZAR SIMULAÇÃO
     # =========================
     simulacao.total_apostado += valor_aposta
     simulacao.total_rodadas += 1
@@ -113,23 +97,18 @@ def apostar(db, dados):
     else:
         simulacao.total_perdido += abs(resultado["valor"])
 
-    # =========================
-    # 9️⃣ Atualizar saldo final
-    # =========================
     simulacao.saldo_final = saldo_apos
 
-    # =========================
-    # 🔟 Salvar alterações no banco
-    # =========================
     db.commit()
     db.refresh(simulacao)
 
     # =========================
-    # 1️⃣1️⃣ Retornar resposta
+    # RETORNO (COM QUASE GANHO)
     # =========================
     return {
         "resultado": resultado["resultado"],
         "valor": resultado["valor"],
+        "quase_ganho": resultado["quase_ganho"],  # 👈 NOVO
         "saldo_atual": saldo_apos,
         "total_apostado": simulacao.total_apostado,
         "total_perdido": simulacao.total_perdido,

@@ -63,6 +63,10 @@ function Simulador() {
       }));
 
       return data;
+
+      console.log("APOSTA:", valorAposta);
+      console.log("VALOR RETORNADO:", data.valor);
+      console.log("SALDO ATUAL:", data.saldo_atual);
     } catch (error) {
       console.error("Erro na aposta:", error);
     }
@@ -84,57 +88,56 @@ function Simulador() {
     setValorAposta((prev) => (prev > 10 ? prev - 10 : 10));
   };
 
- return (
-  <div className="container">
-    <div className="app-container">
+  return (
+    <div className="container">
+      <div className="app-container">
 
-      {/* 🎮 LADO ESQUERDO (JOGO) */}
-      <div className="left-panel">
+        {/* 🎮 LADO ESQUERDO (JOGO) */}
+        <div className="left-panel">
 
-        <div className="game-card">
-          <h1>🐍 A Cobrinha</h1>
-          <h2 className="saldo">Saldo: R$ {saldo}</h2>
+          <div className="game-card">
+            <h1>🐍 A Cobrinha</h1>
+            <h2 className="saldo">Saldo: R$ {saldo}</h2>
 
-          <SlotMachine onResultado={executarAposta} />
+            <SlotMachine onResultado={executarAposta} />
 
-          {/* 🎯 APOSTA */}
-          <div className="bet-container">
-            <p>Aposta</p>
+            {/* 🎯 APOSTA */}
+            <div className="bet-container">
+              <p>Aposta</p>
 
-            <div className="bet-controls">
-              <button onClick={diminuirAposta}>-</button>
-              <span className="bet-value">{valorAposta}</span>
-              <button onClick={aumentarAposta}>+</button>
+              <div className="bet-controls">
+                <button onClick={diminuirAposta}>-</button>
+                <span className="bet-value">{valorAposta}</span>
+                <button onClick={aumentarAposta}>+</button>
+              </div>
             </div>
+
+            {/* 🎰 BOTÃO PRINCIPAL */}
+
+
+
           </div>
 
-          {/* 🎰 BOTÃO PRINCIPAL */}
-          <button className="btn-play" onClick={executarAposta}>
-            🎲 JOGAR
-          </button>
-
-          <h3 className="resultado">{resultado}</h3>
         </div>
 
-      </div>
+        {/* 📊 LADO DIREITO */}
+        <div className="right-panel">
 
-      {/* 📊 LADO DIREITO */}
-      <div className="right-panel">
+          <Dashboard
+            stats={stats}
+            taxaVitoria={taxaVitoria}
+            saldo={saldo}
+          />
 
-        <Dashboard 
-          stats={stats} 
-          taxaVitoria={taxaVitoria} 
-          saldo={saldo} 
-        />
+          <div className="grafico-card">
+            <GraficoSaldo historico={historicoSaldo} />
+          </div>
 
-        <div className="grafico-card">
-          <GraficoSaldo historico={historicoSaldo} />
         </div>
 
-      </div>
 
+      </div>
     </div>
-  </div>
   );
 }
 

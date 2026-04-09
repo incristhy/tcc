@@ -1,36 +1,55 @@
 import random
 
 def executar_rodada(valor_aposta):
-    
-    # Probabilidade baseada em House Edge de 5% (RTP de 95%)
-    # Isso significa que, em média, o jogador perde 5% do valor apostado ao longo do tempo.
-    #
-    # Cálculo da expectativa:
-    # 47,5% de chance de ganhar (lucro de 1x a aposta)
-    # 52,5% de chance de perder (perda de 1x a aposta)
-    #
-    # 0.475 * (+1) + 0.525 * (-1) = -0.05
-    #
-    # Ou seja:
-    # A cada rodada, o jogador perde em média 5% da aposta,
-    # garantindo a vantagem da casa, mesmo que existam ganhos pontuais.
+    """
+    Executa uma rodada do simulador de apostas.
 
-    probabilidade_ganho = 0.475  # 47,5%
+    Lógica:
+    - Probabilidade de ganho menor que de perda (vantagem da casa)
+    - Ganho maior que a aposta para gerar sensação de recompensa
+    - Inclusão de "quase ganho" para simular efeito psicológico
+
+    Objetivo pedagógico:
+    Demonstrar como jogos de azar combinam recompensa e perda
+    para manter o jogador engajado, mesmo com expectativa negativa.
+    """
+
+    # -------------------------------
+    # Configuração do jogo
+    # -------------------------------
+
+    probabilidade_ganho = 0.30  # 30% de chance de ganhar
+    multiplicador_ganho = 2     # ganha o dobro da aposta
 
     numero = random.random()
 
+    # -------------------------------
+    # Resultado da rodada
+    # -------------------------------
+
     if numero < probabilidade_ganho:
         resultado = "ganhou"
-        ganho = valor_aposta  # lucro de 1x a aposta
+        ganho = valor_aposta * multiplicador_ganho
     else:
         resultado = "perdeu"
         ganho = -valor_aposta
 
+    # -------------------------------
+    # Efeito psicológico: quase ganho
+    # -------------------------------
+
+    quase_ganho = False
+
+    # 30% das derrotas parecem "quase vitória"
+    if resultado == "perdeu" and random.random() < 0.3:
+        quase_ganho = True
+
+    # -------------------------------
+    # Retorno
+    # -------------------------------
+
     return {
         "resultado": resultado,
-        "valor": ganho
+        "valor": ganho,
+        "quase_ganho": quase_ganho
     }
-
-#Mesmo quando o jogador ganha, o valor recebido é proporcionalmente menor em relação às perdas
-#  possíveis, o que gera uma expectativa negativa ao longo do tempo, simulando o comportamento 
-# real de jogos de azar.

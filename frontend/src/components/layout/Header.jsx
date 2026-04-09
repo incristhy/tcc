@@ -1,25 +1,19 @@
-import { Link } from "react-router-dom";
-
+import "./FooterandHeader.css"
 function Header() {
   return (
-    <header style={styles.header}>
-      <h2>Plataforma de Mediação</h2>
-      <nav>
-        <Link to="/">Home</Link> |{" "}
-        <Link to="/modulo1">Módulo 1</Link> |{" "}
-        <Link to="/modulo2">Módulo 2</Link> |{" "}
-        <Link to="/simulador">Simulador</Link>
-      </nav>
+    <header className="main-header">
+      <div className="logo-container">
+        <div className="logo-icon">i</div>
+        <div>
+          <h2 className="logo-title">A Cobrinha</h2>
+          <span className="logo-subtitle">Recurso Educacional Digital</span>
+        </div>
+      </div>
+      <div className="header-badge">
+         <span className="badge-dot">●</span> Conteúdo Educativo
+      </div>
     </header>
   );
 }
-
-const styles = {
-  header: {
-    padding: "15px",
-    backgroundColor: "#222",
-    color: "white",
-  },
-};
 
 export default Header;

@@ -1,0 +1,115 @@
+/* ==========================================================================
+   HEADER RESPONSIVO
+   ========================================================================== */
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 5%; /* Margem lateral menor para ocupar mais a tela */
+  background-color: #fff;
+  border-bottom: 1px solid #eee;
+  flex-wrap: wrap; /* Faz os itens quebrarem linha no celular */
+  gap: 15px;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  background-color: #00a884;
+  color: white;
+  width: 35px;
+  height: 35px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.logo-title { 
+  margin: 0; 
+  font-size: 18px; 
+  color: #333; 
+  font-weight: 700;
+}
+
+.logo-subtitle { 
+  font-size: 12px; 
+  color: #888; 
+  display: block; 
+}
+
+.header-badge {
+  font-size: 13px;
+  color: #b7791f;
+  background-color: #fffaf0;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid #feebc8;
+  white-space: nowrap; /* Impede que o texto do badge quebre */
+}
+
+/* ==========================================================================
+   FOOTER RESPONSIVO
+   ========================================================================== */
+.main-footer {
+  padding: 40px 5%;
+  background-color: #fff;
+  color: #666;
+  font-size: 13px;
+  margin-top: 40px;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  flex-wrap: wrap; /* Coloca um texto embaixo do outro no celular */
+  gap: 20px;
+}
+
+.footer-info, .footer-help {
+  flex: 1;
+  min-width: 280px; /* Garante que não fiquem muito "espremidos" */
+}
+
+.footer-hr { 
+  border: 0; 
+  border-top: 1px solid #eee; 
+  margin-bottom: 20px; 
+}
+
+.footer-copy { 
+  color: #aaa; 
+  margin: 0; 
+  text-align: center; 
+}
+
+/* ==========================================================================
+   MEDIA QUERIES (AJUSTES FINAIS PARA CELULAR)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .main-header {
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .logo-container {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .footer-links {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .footer-info, .footer-help {
+    min-width: 100%;
+  }
+}
