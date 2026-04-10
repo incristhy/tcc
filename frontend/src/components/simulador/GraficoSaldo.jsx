@@ -74,7 +74,7 @@ const options = {
     },
     tooltip: {
       backgroundColor: "#0f172a",
-      titleColor: "#e2e8f0",
+      titleColor: "#dee5ef",
       bodyColor: "#e2e8f0",
       borderColor: "#334155",
       borderWidth: 1,
@@ -82,11 +82,11 @@ const options = {
   },
   scales: {
     x: {
-      ticks: { color: "#94a3b8" },
+      ticks: { color: "#f9fafc" },
       grid: { color: "rgba(255,255,255,0.05)" },
     },
     y: {
-      ticks: { color: "#94a3b8" },
+      ticks: { color: "#c4c4d8" },
       grid: { color: "rgba(255,255,255,0.05)" },
     },
   },

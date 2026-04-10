@@ -26,11 +26,11 @@ const MediacaoInicial = ({ onFinalizar }) => {
 
                         <div className="texto-boas-vindas" style={{ textAlign: 'left', marginTop: '20px' }}>
                             <p style={{ fontSize: '16px', color: '#4a5568', lineHeight: '1.6' }}>
-                                Este ambiente foi desenvolvido como um <strong>espaço de mediação</strong> para apoiar a reflexão sobre jogos de azar.
+                                Este ambiente foi desenvolvido como um <strong>instrumento de cocientização</strong> para apoiar a reflexão sobre jogos de azar. (Mudar: Para ser utilizado tanto por professores como estudantes do Ensino Medio)
                             </p>
 
                             <p style={{ fontSize: '16px', color: '#4a5568', lineHeight: '1.6' }}>
-                                A partir das discussões realizadas em sala, vamos agora explorar como esses jogos funcionam na prática, relacionando conceitos matemáticos e aspectos comportamentais.
+                                Vamos agora explorar como esses jogos funcionam na prática, relacionando conceitos matemáticos e aspectos comportamentais.
                             </p>
 
                             <p style={{ fontSize: '15px', color: '#718096', fontStyle: 'italic', background: '#f8fafc', padding: '15px', borderRadius: '8px', borderLeft: '4px solid #ed8936' }}>
@@ -48,7 +48,7 @@ const MediacaoInicial = ({ onFinalizar }) => {
                 {passo === 2 && (
                     <div className="fade-in">
                         <span className="step-indicator">Percepção Social</span>
-                        <h2>Você acredita que é possível "vencer o sistema" usando padrões ou estratégias?</h2>
+                        <h2>Você acredita que é possível ganhar dinheiro  a longo prazo?</h2>
                         <div className="button-group-vertical">
                             <button className="btn-option sim" onClick={() => lidarComRespostaMatematica('sim')}>
                                 Sim, com a estratégia certa dá para ganhar.

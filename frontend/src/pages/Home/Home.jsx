@@ -25,8 +25,8 @@ function Home() {
           <div className="card active" onClick={() => navigate("/modulo1")}>
             <div className="card-icon icon-blue">🎲</div>
             <div className="card-content">
-              <h3>Probabilidade e Jogos</h3>
-              <p>Entenda o azar e como o PRNG funciona.</p>
+              <h3>Algoritmos do Jogo de Azar</h3>
+              <p>Entenda o azar e como o PRNG(colocar nome completo) funciona.</p>
               <span className="card-link">
                 {modulo1Completo ? "Revisar conteúdo →" : "Acessar módulo →"}
               </span>
@@ -41,7 +41,7 @@ function Home() {
           >
             <div className="card-icon icon-pink">🧠</div>
             <div className="card-content">
-              <h3>Ludopatia e Riscos</h3>
+              <h3>Sinais de Alerta</h3>
               <p>Sinais de alerta e o ciclo vicioso do vício.</p>
               <span className="card-link">
                 {modulo1Completo ? (modulo2Completo ? "Revisar →" : "Acessar módulo →") : "🔒 Bloqueado"}
@@ -71,7 +71,7 @@ function Home() {
           <div className="bulb-container">💡</div>
           <div className="objetivo-text">
             <h4>Objetivo Educacional</h4>
-            <p>Consciência crítica sobre riscos matemáticos. Não incentivamos apostas.</p>
+            <p> Não incentivamos apostas.</p>
           </div>
         </section>
       </div>
