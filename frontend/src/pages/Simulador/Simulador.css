@@ -5,54 +5,75 @@
     radial-gradient(circle at 20% 30%, rgba(255, 0, 255, 0.1) 0%, transparent 40%),
     radial-gradient(circle at 80% 70%, rgba(255, 215, 0, 0.05) 0%, transparent 40%);
   min-height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
   color: white;
-  padding: 20px;
+  padding: 10px;
   font-family: 'Inter', sans-serif;
 }
 
+.container::before {
+  content: "";
+  position: fixed;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 0, 255, 0.12),
+    transparent 70%
+  );
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
 .app-container {
-  display: grid;
-  grid-template-columns: 1.8fr 1.2fr;
+   display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(320px, 1.2fr);
   gap: 20px;
-  max-width: 1300px;
+  max-width: 1400px;
+  width: 100%;
   margin: 0 auto;
+  align-items: center;
 }
 
 /* 🎮 CARD DO JOGO (O "Gabinete" da Máquina) */
 .game-card {
   background: linear-gradient(180deg, #2d0b5a 0%, #15042d 100%);
   border: 3px solid #ff00ff; /* Borda Neon */
-  border-radius: 30px;
-  padding: 30px;
+  border-radius: 22px;
+  padding: 18px;
   text-align: center;
   box-shadow: 0 0 30px rgba(255, 0, 255, 0.3), inset 0 0 20px rgba(0, 0, 0, 0.8);
   position: relative;
   overflow: hidden;
+  
 }
 
 /* Título Estilo Logo */
 .game-card h1 {
-  font-size: 2.5rem;
+  font-size: 2rem;
   font-weight: 900;
   text-transform: uppercase;
   background: linear-gradient(to bottom, #fff3a0 20%, #ffcf00 50%, #ee9209 80%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
-  margin-bottom: 5px;
+  margin-bottom: 0;
 }
 
 /* 💰 SALDO ESTILO DISPLAY DIGITAL */
 .saldo {
   background: rgba(0, 0, 0, 0.4);
   display: inline-block;
-  padding: 10px 30px;
+  padding: 8px 22px;
   border-radius: 50px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   color: #00ff88; /* Verde Neon */
   font-family: 'Courier New', Courier, monospace;
-  font-size: 2rem;
-  margin: 15px 0;
+  font-size: 1.5rem;
+  margin: 10px 0;
   box-shadow: inset 0 0 10px #00ff8833;
 }
 
@@ -118,32 +139,41 @@
 .right-panel {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap:  16px;
+  min-height: 0;
 }
 
 .grafico-card {
   background: #1a1033;
-  padding: 20px;
+  padding: 14px 16px;
+  height: 220px;
   border-radius: 20px;
   border: 1px solid #3d2b5e;
+  min-height: 180px;
 }
+
+/*.chart-wrapper {
+  position: relative;
+  width: 100%;
+  height: 260px;
+}*/
 
 h3 {
   color: #94a3b8;
   font-size: 0.9rem;
   text-transform: uppercase;
-  margin-bottom: 15px;
+  margin-bottom: 8px;
   letter-spacing: 1px;
 }
 
 /* Container das Bobinas */
 .slot-container {
   background: #1a0b2e;
-  padding: 20px;
+  padding: 14px;
   border-radius: 20px;
   border: 4px solid #3d107a;
   box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
-  margin-bottom: 20px;
+  margin-bottom: 12px;
   transition: all 0.5s ease;
 }
 
@@ -171,9 +201,9 @@ h3 {
   background: linear-gradient(180deg, #ffde00 0%, #e8a200 100%);
   color: #4a3000;
   width: 100%;
-  padding: 20px;
+  padding: 14px;
   border-radius: 50px;
-  font-size: 1.5rem;
+  font-size: 1.2rem;
   font-weight: 900;
   border: none;
   border-bottom: 6px solid #a67400;
@@ -196,8 +226,8 @@ h3 {
 
 .reel-wrapper {
   position: relative;
-  width: 100px;
-  height: 140px;
+  /*width: 80px;
+  height: 100px;*/
   background: #ffffff; /* Fundo branco para destacar o emoji */
   border-radius: 12px;
   overflow: hidden;
@@ -206,9 +236,19 @@ h3 {
   align-items: center;
   justify-content: center;
 }
+@media (max-width: 1366px) {
+  .reel-wrapper {
+    width: 70px;
+    height: 90px;
+  }
+
+  .reel {
+    font-size: 2.2rem;
+  }
+}
 
 .reel {
-  font-size: 3.5rem;
+  font-size: 2.7rem;
   transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   z-index: 1;
 }
@@ -256,4 +296,44 @@ h3 {
 .simbolo-text {
   display: block;
   filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.2));
+
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 1000px) {
+  .app-container {
+    grid-template-columns: 1fr;
+  }
+
+  .right-panel {
+    display: none;
+  }
+}
+
+@media (max-width: 1366px) {
+
+  .app-container {
+    gap: 15px;
+  }
+
+  .game-card {
+    padding: 15px;
+  }
+
+  .game-card h1 {
+    font-size: 1.8rem;
+  }
+
+  .saldo {
+    font-size: 1.3rem;
+  }
+
+  .grafico-card {
+    height: 180px;
+  }
 }

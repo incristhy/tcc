@@ -47,15 +47,19 @@ function Modulo1() {
       <header className="modulo-header">
         <div className="header-icon blue">🎲</div>
         <div>
-          <h1>Módulo 1</h1>
-          <p className="subtitle">Probabilidade e Jogos de Azar</p>
+          <h1>Algoritmos do Jogo de Azar</h1>
+          <p className="subtitle">Desvendando a Caixa-Preta</p>
         </div>
       </header>
 
-      <p className="intro-text">
-        Entenda como a matemática está presente nos jogos de azar e por que, ao longo do tempo,
-        o sistema tende a favorecer a casa, não o jogador.
-      </p>
+      <div className="intro-box-pedagogica">
+        <p className="intro-text">
+          Lembra da pergunta sobre por que o dono do cassino nunca fica pobre? A resposta não está na "sorte", mas na <strong>Arquitetura da Escolha</strong> e na <strong>Probabilidade Aplicada</strong>.
+        </p>
+        <p className="intro-text">
+          Nesta etapa, vamos analisar como o sistema é programado para que a matemática trabalhe contra o jogador e como o nosso cérebro é "hackeado" para ignorar essa realidade.
+        </p>
+      </div>
 
       <div className="accordion-list">
 
@@ -182,9 +186,11 @@ function Modulo1() {
               </p>
             </div>
 
-            <a href="https://medium.com/data-hackers/lei-dos-grandes-números-e-cassinos-68148d80b38b" style={{ display: 'block', textAlign: 'right', marginTop: '15px', fontSize: '13px', color: '#3182ce', fontWeight: 'bold', textDecoration: 'none' }}>
-              Lei dos Grandes Números e Cassinos ↗
-            </a>
+              <div className="saiba-mais-box">
+              <a href="https://medium.com/data-hackers/lei-dos-grandes-números-e-cassinos-68148d80b38b" target="_blank" rel="noopener noreferrer" className="artigo-link">
+                 Lei dos Grandes Números e Cassinos 
+              </a>
+            </div>
           </div>
         </details>
 

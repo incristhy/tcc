@@ -5,7 +5,7 @@ function Header() {
       <div className="logo-container">
         <div className="logo-icon">i</div>
         <div>
-          <h2 className="logo-title">A Cobrinha</h2>
+          <h2 className="logo-title">Consciência Digital</h2>
           <span className="logo-subtitle">Recurso Educacional Digital</span>
         </div>
       </div>

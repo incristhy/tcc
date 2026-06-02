@@ -25,19 +25,19 @@ const Modulo2 = () => {
       <header className="modulo-header">
         <div className="header-icon red">🧠</div>
         <div>
-          <h1>Módulo 2</h1>
-          <p className="subtitle">Ludopatia e Riscos Comportamentais</p>
+          <h1>Sinais de Alerta</h1>
+          <p className="subtitle">A Psicologia do Jogo e os Gatilhos de Vício</p>
         </div>
       </header>
 
       <p className="intro-text">
-        A ludopatia (vício em jogos de azar) é um transtorno comportamental sério que afeta milhões de pessoas. Reconhecer os sinais precocemente é fundamental.
+       Por que é tão difícil parar de clicar quando estamos perdendo? Entender como o nosso cérebro reage aos estímulos visuais e sonoros das apostas é o primeiro passo para manter o controle.
       </p>
 
       {/* BLOCO: O QUE É LUDOPATIA */}
       <section className="info-box" style={{ background: '#fff', border: '1px solid #e2e8f0', padding: '25px', borderRadius: '12px' }}>
-        <h3 style={{ marginTop: 0 }}>O que é Ludopatia?</h3>
-        <p>A ludopatia, também conhecida como jogo patológico ou transtorno do jogo, é caracterizada pela <strong>incapacidade de controlar o impulso de jogar</strong>, mesmo quando isso causa prejuízos financeiros, emocionais e sociais graves.</p>
+        <h3 style={{ marginTop: 0 }}>O Mecanismo da Dependência</h3>
+        <p>A <strong>ludopatia</strong>, também conhecida como jogo patológico ou transtorno do jogo, é caracterizada pela <strong>incapacidade de controlar o impulso de jogar</strong>, mesmo quando isso causa prejuízos financeiros, emocionais e sociais graves.</p>
         <p>O cérebro de pessoas com ludopatia responde aos jogos de forma similar à <strong>dependência química</strong>, liberando dopamina (neurotransmissor do prazer) e criando um ciclo vicioso de busca por essa sensação.</p>
       </section>
 
@@ -194,7 +194,7 @@ const Modulo2 = () => {
         <div className="ajuda-item">
           <div className="ajuda-icon" style={{ background: '#3182ce', color: 'white' }}>📞</div>
           <div>
-            <strong>CVV - Ligue 188</strong>
+            <strong>Centro de Valorização da Vida (CVV) - Ligue 188</strong>
             <p style={{ margin: 0, fontSize: '13px', color: '#4a5568' }}>Apoio emocional e prevenção 24h.</p>
           </div>
         </div>
@@ -210,7 +210,7 @@ const Modulo2 = () => {
 
 
       <button className="botao-concluir" onClick={concluirModulo}>
-        Concluir e Liberar Simulador
+        Concluir 
       </button>
     </div>
   );

@@ -3,10 +3,9 @@ import { Navigate } from "react-router-dom";
 import { SimuladorContext } from "../context/SimuladorContext";
 
 function ProtectedRoute({ children }) {
-  const { modulo1Completo, modulo2Completo } =
-    useContext(SimuladorContext);
+  const { modulo1Completo } = useContext(SimuladorContext);
 
-  if (!modulo1Completo || !modulo2Completo) {
+  if (!modulo1Completo) {
     return <Navigate to="/" />;
   }
 

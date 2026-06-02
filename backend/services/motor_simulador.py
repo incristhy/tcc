@@ -1,17 +1,31 @@
 import random
 
+
 def executar_rodada(valor_aposta):
     """
     Executa uma rodada do simulador de apostas.
 
     Lógica:
     - Probabilidade de ganho menor que de perda (vantagem da casa)
-    - Ganho maior que a aposta para gerar sensação de recompensa
+    - Em caso de vitória, o jogador recebe 2x o valor apostado
+    - Isso permite recuperar perdas anteriores e gerar lucro temporário
     - Inclusão de "quase ganho" para simular efeito psicológico
 
+    Exemplo:
+    Saldo = R$90
+    Aposta = R$10
+
+    Se perder:
+    Saldo = R$80
+
+    Se ganhar:
+    Recebe R$20 (2x a aposta)
+    Saldo = R$110
+
     Objetivo pedagógico:
-    Demonstrar como jogos de azar combinam recompensa e perda
-    para manter o jogador engajado, mesmo com expectativa negativa.
+    Demonstrar como jogos de azar combinam recompensas ocasionais,
+    quase ganhos e expectativa negativa para manter o jogador
+    engajado por mais tempo.
     """
 
     # -------------------------------

@@ -3,16 +3,16 @@ import SlotReel from "./SlotReel";
 
 const simbolos = ["🍒", "🍋", "💎", "⭐", "🪙", "🐍"];
 
-function SlotMachine({ onResultado }) {
+function SlotMachine({ onResultado, encerrado }) {
   const [reels, setReels] = useState(["🐍", "🐍", "🐍"]);
   const [girando, setGirando] = useState(false);
   const [ganhou, setGanhou] = useState(false);
 
-  
+
 
   const girar = async () => {
     if (girando) return;
-    
+
     setGirando(true);
     setGanhou(false);
 
@@ -47,10 +47,10 @@ function SlotMachine({ onResultado }) {
 
         // 2. Parada Sequencial (O "Suspense")
         setReels([resultadoFinal[0], "🎰", "🎰"]);
-        
+
         setTimeout(() => {
           setReels([resultadoFinal[0], resultadoFinal[1], "🎰"]);
-          
+
           setTimeout(() => {
             setReels(resultadoFinal);
             setGirando(false);
@@ -75,8 +75,16 @@ function SlotMachine({ onResultado }) {
         </div>
       </div>
 
-      <button className="btn-girar-main" onClick={girar} disabled={girando}>
-        {girando ? "SORTEANDO..." : "JOGAR"}
+      <button
+        className="btn-girar-main"
+        onClick={girar}
+        disabled={girando || encerrado}
+      >
+        {encerrado
+          ? "SIMULAÇÃO FINALIZADA"
+          : girando
+            ? "SORTEANDO..."
+            : "JOGAR"}
       </button>
     </div>
   );

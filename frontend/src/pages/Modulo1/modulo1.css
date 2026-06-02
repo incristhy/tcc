@@ -61,11 +61,19 @@
 
 .subtitle { color: #4a5568; margin: 0; font-weight: 500; }
 
+.intro-box-pedagogica {
+  background: #f8fafc;
+  border-left: 4px solid #3182ce;
+  padding: 10px 20px;
+  margin: 20px 0;
+  border-radius: 0 12px 12px 0;
+}
+
 .intro-text {
-  color: #4a5568;
+  font-size: 1.05rem;
   line-height: 1.6;
-  margin-bottom: 30px;
-  font-size: 16px;
+  color: #4a5568;
+  margin-bottom: 12px;
 }
 
 /* ACCORDIONS (CONTEÚDO) */
@@ -157,6 +165,7 @@
   font-size: 16px;
   margin: 10px 0;
 }
+
 
 /* QUADRO DE PONTOS CHAVE */
 .pontos-chave {

@@ -5,7 +5,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 15px 5%; /* Margem lateral menor para ocupar mais a tela */
+  padding: 10px 5%; /* Margem lateral menor para ocupar mais a tela */
+  flex-shrink: 0;   /* Garante que o header não amasse */
   background-color: #fff;
   border-bottom: 1px solid #eee;
   flex-wrap: wrap; /* Faz os itens quebrarem linha no celular */
@@ -57,7 +58,7 @@
    FOOTER RESPONSIVO
    ========================================================================== */
 .main-footer {
-  padding: 40px 5%;
+  padding: 15px 5%;
   background-color: #fff;
   color: #666;
   font-size: 13px;

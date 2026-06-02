@@ -1,15 +1,15 @@
-.container-geral {
+/*.container-geral {
   max-width: 1100px;
   margin: 0 auto;
   padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 20px;
-}
+}*/
 
 
 .dashboard {
-  padding: 20px;
+  padding: 8px;
   width: 100%;
   max-width: 950px; /* Largura ideal para caber os 3 cards lado a lado */
   margin: 0 auto;   /* O segredo para centralizar horizontalmente */
@@ -21,7 +21,7 @@
 .dashboard h2 {
   font-size: 1.8rem;
   color: #fff;
-  margin-bottom: 30px;
+  margin-bottom: 14px;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -29,9 +29,10 @@
 
 /* Grid de Cards - 3 colunas iguais */
 .dashboard-grid {
+  align-items: stretch;
   display: grid;
   grid-template-columns: repeat(3, 1fr); /* 3 colunas de tamanhos iguais */
-  gap: 20px;
+  gap: 14px;
   width: 100%;
 }
 
@@ -40,12 +41,12 @@
   background: linear-gradient(145deg, #1e293b, #0f172a);
   border: 1px solid rgba(148, 163, 184, 0.1);
   border-radius: 18px;
-  padding: 25px 15px;
+  padding: 16px 12px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 140px;
+  min-height: 110px;
   transition: all 0.25s ease;
   backdrop-filter: blur(6px);
   position: relative;
@@ -82,7 +83,7 @@
 
 .card h3 {
   color: #f5f5f6;
-  font-size: 1.9rem;
+  font-size: 1.6rem;
   font-weight: 700;
 }
 
@@ -177,6 +178,7 @@
   color: #94a3b8;
   animation: blink 1.5s infinite;
 }
+
 
 @keyframes blink {
   50% { opacity: 0.3; }

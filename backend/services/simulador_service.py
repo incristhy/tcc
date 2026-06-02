@@ -48,7 +48,7 @@ def apostar(db, dados):
     # =========================
     # 🔒 LIMITE DE RODADAS (NOVO)
     # =========================
-    MAX_RODADAS = 30
+    MAX_RODADAS = 12
 
     if simulacao.total_rodadas >= MAX_RODADAS:
         return {"erro": "Limite de rodadas atingido"}
