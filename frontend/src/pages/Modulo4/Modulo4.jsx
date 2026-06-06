@@ -8,6 +8,7 @@ const Modulo4 = () => {
 
   const navigate = useNavigate();
   const { setModulo4Completo } = useContext(SimuladorContext);
+  const [respostaFinal, setRespostaFinal] = useState(null);
 
   // Controla a exibição da tela de encerramento do guia
   const [jornadaConcluida, setJornadaConcluida] = useState(false);
@@ -18,26 +19,115 @@ const Modulo4 = () => {
     setJornadaConcluida(true); // Ativa o encerramento na tela
   };
 
-  // 🏁 TELA DE ENCERRAMENTO DO GUIA
+  // 🏁 TELA DE ENCERRAMENTO DO GUIA (REMODELADA COM FEEDBACK PERSONALIZADO)
   if (jornadaConcluida) {
     return (
-      <div className="modulo4-container finalizacao-tela fade-in">
-        <div className="card-sucesso-final">
-          <div className="escudo-animado">🛡️</div>
-          <h2>Análise do Guia Concluída!</h2>
-          <p className="subtitulo-sucesso">Você passou por todas as etapas da simulação crítica.</p>
+      <div className="modulo4-container finalizacao-tela fade-in" style={{ padding: '40px 20px' }}>
+        <div className="card-sucesso-final" style={{ maxWidth: '720px', margin: '0 auto', background: '#ffffff', borderRadius: '16px', padding: '35px', boxShadow: '0 10px 25px rgba(0,0,0,0.05)' }}>
 
-          <div className="badge-protecao">
-            👁️ Percepção Ativa & Alerta
+          <div style={{ textAlign: 'center' }}>
+            <div className="escudo-animado" style={{ fontSize: '3rem', marginBottom: '10px' }}>🛡️</div>
+            <h2 style={{ color: '#2d3748', fontSize: '26px', marginBottom: '5px', fontWeight: '700' }}>Jornada de Consciência Concluída!</h2>
+            <p style={{ color: '#718096', fontSize: '15px', marginTop: '0' }}>Você passou por todas as etapas da simulação crítica.</p>
           </div>
 
-          <p className="texto-agradecimento">
-            Agora que você desmistificou o funcionamento dos cassinos online, entendeu os riscos matemáticos e conheceu as regras, está muito mais preparado para não cair em propagandas enganosas e proteger a si mesmo e aos seus amigos.
-          </p>
+          <hr style={{ border: '0', height: '1px', background: '#e2e8f0', margin: '25px 0' }} />
 
-          <button className="botao-voltar-home" onClick={() => navigate("/")}>
-            Voltar ao Painel Principal 🏠
-          </button>
+          {/* 🧠 O GANCHO PEDAGÓGICO: RETORNO À PERGUNTA INICIAL */}
+          <div className="mediacao-final-box" style={{ background: '#f7fafc', padding: '25px', borderRadius: '12px', border: '1px solid #e2e8f0', textAlign: 'left', marginBottom: '25px' }}>
+            <h3 style={{ fontSize: '17px', color: '#1a202c', marginTop: '0', display: 'flex', alignItems: 'center', gap: '8px', fontWeight: '700' }}>
+              <span>💡</span> Reavaliando a Pergunta Inicial:
+            </h3>
+
+            <h4 style={{ color: '#2d3748', fontSize: '18px', fontWeight: '600', background: '#fff', padding: '16px', borderRadius: '8px', borderLeft: '4px solid #ffb703', margin: '15px 0 20px 0', lineHeight: '1.4' }}>
+              Se o jogo é "aleatório", por que o dono do cassino nunca fica pobre? 💸
+            </h4>
+
+            <p style={{ color: '#4a5568', fontSize: '14px', marginBottom: '20px', lineHeight: '1.5' }}>
+              Depois de passar pela teoria, pela prática do simulador e pela reflexão, <strong>qual das afirmações abaixo melhor representa a sua percepção real agora?</strong> Escolha a que faz mais sentido para você:
+            </p>
+
+            {/* OPÇÕES DE COMPREENSÃO PROGRESSIVA */}
+            <div className="opcoes-reflexao" style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+
+              {/* Opção 1: Percepção Inicial / Senso Comum */}
+              <label style={{
+                display: 'flex', alignItems: 'center', padding: '16px', borderRadius: '10px', border: respostaFinal === 'sorte' ? '2px solid #ed8936' : '1px solid #e2e8f0',
+                background: respostaFinal === 'sorte' ? '#fffaf0' : '#fff', cursor: 'pointer', transition: 'all 0.2s', fontSize: '14.5px', color: '#2d3748'
+              }} onClick={() => setRespostaFinal('sorte')}>
+                <input type="radio" name="reflexao-final" checked={respostaFinal === 'sorte'} readOnly style={{ marginRight: '14px', transform: 'scale(1.2)' }} />
+                <span>Ainda acho que é principalmente sorte ou azar de cada rodada.</span>
+              </label>
+
+              {/* Opção 2: Percepção Intermediária / Foco no Acumulado */}
+              <label style={{
+                display: 'flex', alignItems: 'center', padding: '16px', borderRadius: '10px', border: respostaFinal === 'acumulado' ? '2px solid #3182ce' : '1px solid #e2e8f0',
+                background: respostaFinal === 'acumulado' ? '#ebf8ff' : '#fff', cursor: 'pointer', transition: 'all 0.2s', fontSize: '14.5px', color: '#2d3748'
+              }} onClick={() => setRespostaFinal('acumulado')}>
+                <input type="radio" name="reflexao-final" checked={respostaFinal === 'acumulado'} readOnly style={{ marginRight: '14px', transform: 'scale(1.2)' }} />
+                <span>Percebi que ganhar algumas vezes não significa ter lucro no longo prazo.</span>
+              </label>
+
+              {/* Opção 3: Percepção Crítica Integrada / Sistêmica */}
+              <label style={{
+                display: 'flex', alignItems: 'center', padding: '16px', borderRadius: '10px', border: respostaFinal === 'sistemica' ? '2px solid #38a169' : '1px solid #e2e8f0',
+                background: respostaFinal === 'sistemica' ? '#f0fff4' : '#fff', cursor: 'pointer', transition: 'all 0.2s', fontSize: '14.5px', color: '#2d3748'
+              }} onClick={() => setRespostaFinal('sistemica')}>
+                <input type="radio" name="reflexao-final" checked={respostaFinal === 'sistemica'} readOnly style={{ marginRight: '14px', transform: 'scale(1.2)' }} />
+                <span>Percebi que o sistema combina vantagem matemática e estímulos psicológicos para manter o jogador apostando.</span>
+              </label>
+            </div>
+          </div>
+
+          {/* FEEDBACK PERSONALIZADO DINÂMICO */}
+          {respostaFinal === 'sorte' && (
+            <div className="feedback-box fade-in" style={{ background: '#fffaf0', color: '#c05621', padding: '18px', borderRadius: '10px', fontSize: '14px', marginBottom: '25px', borderLeft: '4px solid #dd6b20', lineHeight: '1.6' }}>
+              <strong>🔍 Uma nova perspectiva para refletir:</strong> Você ainda atribui o resultado principalmente ao acaso. Repare que, mesmo em uma experiência curta no simulador, foi possível observar perdas acumuladas apesar de algumas vitórias pontuais. No longo prazo, a vantagem matemática do sistema tende a prevalecer sobre a sorte.
+            </div>
+          )}
+
+          {respostaFinal === 'acumulado' && (
+            <div className="feedback-box fade-in" style={{ background: '#ebf8ff', color: '#2b6cb0', padding: '18px', borderRadius: '10px', fontSize: '14px', marginBottom: '25px', borderLeft: '4px solid #3182ce', lineHeight: '1.6' }}>
+              <strong>💡 Excelente observação!</strong> Você identificou um ponto central da simulação: vitórias ocasionais e temporárias podem criar a falsa sensação de sucesso, mas o resultado acumulado continua caindo. O gráfico e o saldo final ajudam a separar o "ganhar uma rodada" de realmente "ter lucro".
+            </div>
+          )}
+
+          {respostaFinal === 'sistemica' && (
+            <div className="feedback-box fade-in" style={{ background: '#f0fff4', color: '#22543d', padding: '18px', borderRadius: '10px', fontSize: '14px', marginBottom: '25px', borderLeft: '4px solid #38a169', lineHeight: '1.6' }}>
+              <strong>🎯 Compreensão Crítica e Integrada!</strong> Você uniu os dois eixos fundamentais deste guia: a vantagem matemática invisível do software e os gatilhos psicológicos que nos incentivam a continuar clicando. Essa combinação poderosa explica por que as plataformas nunca perdem no final das contas.
+            </div>
+          )}
+
+          {/* TEXTO DE CONTEXTUALIZAÇÃO PEDAGÓGICA DO TCC */}
+          <div style={{ background: '#f7fafc', padding: '20px', borderRadius: '10px', marginBottom: '30px', border: '1px dashed #e2e8f0', textAlign: 'left' }}>
+            <p style={{ margin: 0, fontSize: '13.5px', color: '#4a5568', lineHeight: '1.6' }}>
+              <strong>Fechamento do Guia:</strong> Após a mediação, a simulação prática e a análise do comportamento, a questão deixa de ser sobre "sorte" e passa a ser sobre como sistemas digitais usam probabilidade e design de interação para influenciar decisões. O objetivo desta experiência não foi ensinar a jogar melhor, mas sim desenvolver <strong>letramento digital crítico</strong> para reconhecer mecanismos de risco e proteção.
+            </p>
+          </div>
+
+          {/* BOTÃO DE CONCLUSÃO */}
+          <div style={{ textAlign: 'center' }}>
+            <button
+              className="botao-voltar-home"
+              onClick={() => navigate("/")}
+              disabled={!respostaFinal}
+              style={{
+                background: respostaFinal ? '#2d3748' : '#cbd5e0',
+                color: '#ffffff',
+                border: 'none',
+                padding: '14px 35px',
+                borderRadius: '8px',
+                cursor: respostaFinal ? 'pointer' : 'not-allowed',
+                fontWeight: '600',
+                fontSize: '15px',
+                transition: 'all 0.2s',
+                boxShadow: respostaFinal ? '0 4px 12px rgba(0,0,0,0.1)' : 'none'
+              }}
+            >
+              {respostaFinal ? "Concluir e Voltar ao Painel Geral 🏠" : "Selecione uma reflexão para concluir"}
+            </button>
+          </div>
+
         </div>
       </div>
     );
@@ -184,7 +274,7 @@ const Modulo4 = () => {
         </div>
 
         <button className="botao-concluir final" onClick={finalizarTudo}>
-          Concluir Guia 
+          Concluir Guia
         </button>
       </footer>
     </div>

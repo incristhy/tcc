@@ -34,7 +34,7 @@ function Modulo1() {
   function concluirModulo() {
     setModulo1Completo(true);
     localStorage.setItem("modulo1_concluido", "true");
-    navigate("/");
+    navigate("/simulador");
   }
 
   return (
@@ -319,7 +319,7 @@ function Modulo1() {
       </section>
 
       <button className="botao-concluir" onClick={concluirModulo}>
-        Concluir Módulo e Continuar
+        Concluir Módulo e Ir para o Simulador 🎮
       </button>
 
     </div>

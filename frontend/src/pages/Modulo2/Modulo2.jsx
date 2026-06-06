@@ -11,8 +11,8 @@ const Modulo2 = () => {
 
   function concluirModulo() {
     setModulo2Completo(true);
-    localStorage.setItem("modulo1_concluido", "true");
-    navigate("/");
+    localStorage.setItem("modulo2_concluido", "true");
+    navigate("/modulo4");
   }
 
   return (
@@ -210,7 +210,7 @@ const Modulo2 = () => {
 
 
       <button className="botao-concluir" onClick={concluirModulo}>
-        Concluir 
+        Concluir e Ver Estratégias de Proteção 🛡️
       </button>
     </div>
   );

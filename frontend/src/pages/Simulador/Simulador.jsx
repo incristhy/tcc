@@ -25,6 +25,15 @@ function Simulador() {
   // ⛶ Estado para controlar se a tela cheia está ativa localmente
   const [telaCheia, setTelaCheia] = useState(false);
 
+  // 🏠 Função simples para voltar à Home limpa
+  const sairAntecipado = () => {
+    // Desliga o modo tela cheia no Layout se estiver ativo antes de mudar de página
+    if (telaCheia) {
+      window.dispatchEvent(new CustomEvent("toggleModoCinema", { detail: { ativo: false } }));
+    }
+    navigate("/");
+  };
+
   //Tutorial
   const [mostrarTutorial, setMostrarTutorial] = useState(true);
 
@@ -182,6 +191,42 @@ function Simulador() {
 
   return (
     <div className="container">
+
+      <button
+        onClick={sairAntecipado}
+        title="Sair da simulação e voltar para a página inicial"
+        aria-label="Voltar para a página inicial"
+        style={{
+          position: telaCheia ? "fixed" : "absolute",
+          top: "15px",
+          left: telaCheia ? "20px" : "0px",
+          zIndex: 1100,
+          background: "rgba(255, 255, 255, 0.08)",
+          color: "#ffffff",
+          border: "1px solid rgba(255, 255, 255, 0.2)",
+          padding: "10px 16px",
+          borderRadius: "20px",
+          cursor: "pointer", // Corrigido aqui com aspas!
+          fontWeight: "600",
+          fontSize: "0.85rem",
+          display: "flex",
+          alignItems: "center",
+          gap: "6px",
+          transition: "all 0.2s ease-in-out"
+        }}
+        onMouseEnter={(e) => {
+          e.currentTarget.style.background = "rgba(255, 255, 255, 0.15)";
+          e.currentTarget.style.borderColor = "#ffb703";
+          e.currentTarget.style.color = "#ffb703";
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.background = "rgba(255, 255, 255, 0.08)";
+          e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.2)";
+          e.currentTarget.style.color = "#a7b782";
+        }}
+      >
+        <span>←</span> 
+      </button>
 
       {/* 💡 MODAL DE TUTORIAL INICIAL DETALHADO */}
       {mostrarTutorial && (

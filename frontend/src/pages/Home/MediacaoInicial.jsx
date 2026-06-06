@@ -5,6 +5,7 @@ const MediacaoInicial = ({ onFinalizar }) => {
     const [etapa, setEtapa] = useState(1);
     const [videoAssistido, setVideoAssistido] = useState(false);
     const [mostrarOutrosRelatos, setMostrarOutrosRelatos] = useState(false);
+    
 
     // Carrega a API do YouTube para monitorar o término do vídeo de forma automática
     useEffect(() => {
@@ -56,7 +57,7 @@ const MediacaoInicial = ({ onFinalizar }) => {
                             onClick={() => setEtapa(2)}
                             style={{ width: '100%', marginTop: '25px', background: '#3182ce', color: '#fff', border: 'none', padding: '12px', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer' }}
                         >
-                            Ver Relato da Realidade →
+                            Ver  Realidade →
                         </button>
                     </div>
                 )}

@@ -14,13 +14,13 @@ function ReflexaoFinal() {
   const saldoInicial = 100; // Ajuste se sua banca inicial for diferente
   const saldoFinal = saldo ?? 0;
   const perdeuDinheiro = saldoFinal < saldoInicial;
-  const porcentagemPerdida = perdeuDinheiro 
-    ? Math.round(((saldoInicial - saldoFinal) / saldoInicial) * 100) 
+  const porcentagemPerdida = perdeuDinheiro
+    ? Math.round(((saldoInicial - saldoFinal) / saldoInicial) * 100)
     : 0;
 
   // 📈 Análise matemática do gráfico (Pico Máximo)
-  const saldoMaximo = historicoSaldo && historicoSaldo.length > 0 
-    ? Math.max(...historicoSaldo) 
+  const saldoMaximo = historicoSaldo && historicoSaldo.length > 0
+    ? Math.max(...historicoSaldo)
     : saldoInicial;
   const teveMomentoDeGanho = saldoMaximo > saldoInicial;
 
@@ -42,10 +42,10 @@ function ReflexaoFinal() {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (
-      respostas.continuaria && 
-      respostas.futuro50Rodadas && 
-      respostas.recuperaria && 
-      respostas.aumentouAposta && 
+      respostas.continuaria &&
+      respostas.futuro50Rodadas &&
+      respostas.recuperaria &&
+      respostas.aumentouAposta &&
       respostas.sentimento
     ) {
       setRespondido(true);
@@ -191,9 +191,9 @@ function ReflexaoFinal() {
       <section className="reflexao-card perguntas-secao">
         <h3>3. Questionário de Percepção Subjetiva</h3>
         <p className="subtitulo-perguntas">Responda honestamente para que o sistema analise o seu perfil de reações:</p>
-        
+
         <form onSubmit={handleSubmit} className="formulario-reflexao">
-          
+
           <div className="grupo-pergunta">
             <p>1. Você continuaria jogando se a sessão não tivesse sido interrompida pelo sistema?</p>
             <div className="opcoes-checkbox">
@@ -271,7 +271,7 @@ function ReflexaoFinal() {
       {/* 🪞 REVELAÇÃO DO ESPELHO DO COMPORTAMENTO */}
       {respondido && (
         <div className="animacao-revelar">
-          
+
           <section className="reflexao-card feedback-personalizado-container">
             <h3>🪞 O que suas respostas revelam sobre você?</h3>
             <div className="lista-feedbacks-dinamicos">
@@ -283,7 +283,7 @@ function ReflexaoFinal() {
           <section className="reflexao-card conceito-quase-ganho">
             <h3>🎯 O Fenômeno Psicológico do "Quase Ganho" (Near Miss)</h3>
             <p className="texto-comportamento">
-              O design de jogos digitais incorpora um gatilho sofisticado: exibir símbolos quase alinhados. 
+              O design de jogos digitais incorpora um gatilho sofisticado: exibir símbolos quase alinhados.
               Embora o resultado seja uma <strong>perda total</strong>, o cérebro humano interpreta o evento como uma "quase vitória". Isso dispara descargas de dopamina que anulam a percepção lógica de prejuízo e induzem o reinício do ciclo de apostas.
             </p>
           </section>
@@ -302,14 +302,14 @@ function ReflexaoFinal() {
             </p>
             <div className="botoes-navegacao-final">
               <button className="botao-proximo" onClick={() => navigate("/modulo2")}>
-                Continuar para o Módulo 2 →
+                Por Que Continuamos Jogando ?  →
               </button>
             </div>
           </section>
         </div>
       )}
 
-  
+
     </div>
   );
 }
