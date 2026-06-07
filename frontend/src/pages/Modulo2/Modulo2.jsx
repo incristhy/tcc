@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import '../Modulo1/modulo1.css'; // Reaproveita a estrutura base
 import './modulo2.css';
-import { useContext, useState } from "react";
+import { useContext } from "react";
 import { SimuladorContext } from "../../context/SimuladorContext";
 
 const Modulo2 = () => {
