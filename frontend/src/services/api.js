@@ -1,4 +1,4 @@
-const API_URL = "http://127.0.0.1:8000/simulador";
+const API_URL = "https://tcc-production-ec49.up.railway.app/simulador";
 
 // Criar simulação
 export async function criarSimulacao() {
