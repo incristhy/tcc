@@ -1,7 +1,5 @@
-<<<<<<< HEAD
+
 //const API_URL = "http://127.0.0.1:8000/simulador";
-=======
->>>>>>> 16409a421d825879599e18badffce766e5f32639
 const API_URL = "https://tcc-production-ec49.up.railway.app/simulador";
 
 // Criar simulação
