@@ -10,7 +10,7 @@ class Rodada(Base):
     simulacao_id = Column(Integer, ForeignKey("simulacao.id"))
 
     valor_aposta = Column(Float)
-    resultado = Column(String)
+    resultado = resultado = Column(String(50))
 
     valor_ganho = Column(Float)
     saldo_apos = Column(Float)
