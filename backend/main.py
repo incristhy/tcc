@@ -1,7 +1,14 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware 
-from database import engine
+from database import engine, Base
 from sqlalchemy import text
+
+# importar models
+from models.simulacao import Simulacao
+from models.rodada import Rodada
+
+# criar tabelas automaticamente
+Base.metadata.create_all(bind=engine)
 
 # importar router
 from routers import simulador_router
