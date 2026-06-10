@@ -247,7 +247,7 @@ function ReflexaoFinal() {
           </div>
 
           <div className="grupo-pergunta">
-            <p>5. Qual foi a sua reação emocional interna prioritária ao ver uma linha vencedora piscar?</p>
+            <p>5. Como você se sentiu ao ganhar uma rodada durante a simulação?</p>
             <div className="opcoes-checkbox">
               {[
                 ["Fiquei motivado a continuar jogando", "Motivado"],
